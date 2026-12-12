@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explora el universo, descubre planetas, galaxias y misiones espaciales en DeepSpace.">
+
+    <title>DeepSpace | Más allá de lo conocido</title>
+
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="sistema-solar.html">Sistema solar</a></li>
+                <li><a href="espacio-profundo.html">Espacio profundo</a></li>
+                <li><a href="archivo-estelar.html">Archivo estelar</a></li>
+                <li><a href="misiones.html">Misiones</a></li>
+                <li><a href="laboratorio.html">Laboratorio</a></li>
+                <li><a href="academia.html">Academia</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section class="hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="mission-label">
+                    <span class="status-dot"></span>
+                    EXPLORACIÓN ESPACIAL
+                </div>
+
+                <p class="hero-eyebrow">
+                    UNA NUEVA FRONTERA
+                </p>
+
+                <h1>
+                    El universo<br>
+                    no termina <span>aquí.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Viaja más allá de nuestro planeta.
+                    Descubre mundos extraordinarios,
+                    galaxias lejanas y los misterios
+                    que esconde el cosmos.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="sistema-solar.html" class="btn btn-primary">
+                        <i data-lucide="rocket"></i>
+                        Comenzar exploración
+                    </a>
+
+                    <a href="misiones.html" class="btn btn-secondary">
+                        <i data-lucide="telescope"></i>
+                        Ver misiones
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-coordinate">
+                <span>SECTOR 001</span>
+                <span>SISTEMA SOLAR · VÍA LÁCTEA</span>
+            </div>
+
+            <a href="#estadisticas" class="scroll-indicator"
+                aria-label="Desplazarse hacia abajo">
+                <i data-lucide="chevrons-down"></i>
+            </a>
+
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="stats-section" id="estadisticas">
+
+            <div class="stats-grid">
+
+                <article class="stat">
+                    <i data-lucide="orbit"></i>
+                    <strong class="counter" data-target="8">8</strong>
+                    <span>Planetas del sistema solar</span>
+                </article>
+
+                <article class="stat">
+                    <i data-lucide="clock"></i>
+                    <strong class="counter" data-target="13800">13.800</strong>
+                    <span>Millones de años del universo</span>
+                </article>
+
+                <article class="stat">
+                    <i data-lucide="sun"></i>
+                    <strong class="counter" data-target="4600">4.600</strong>
+                    <span>Millones de años del Sol</span>
+                </article>
+
+                <article class="stat">
+                    <i data-lucide="globe"></i>
+                    <strong class="counter" data-target="1">1</strong>
+                    <span>Hogar conocido de la vida</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- DESTINOS -->
+
+        <section class="destinations section-container" id="explorar">
+
+            <div class="section-heading">
+                <span class="section-tag">01 / EXPLORACIÓN</span>
+                <h2>Elige tu próximo <span>destino</span></h2>
+                <p>
+                    Cada rincón del universo esconde una historia.
+                    ¿Hasta dónde estás dispuesto a llegar?
+                </p>
+            </div>
+
+            <div class="destinations-grid">
+
+                <a href="sistema-solar.html" class="destination-card">
+                    <img src="img/sistema-solar.png" alt="Sistema solar" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="card-number">01</span>
+                        <div class="card-icon">
+                            <i data-lucide="orbit"></i>
+                        </div>
+                        <h3>Sistema solar</h3>
+                        <p>Explora los planetas y sus órbitas en una experiencia tridimensional.</p>
+                        <span class="card-link">
+                            Explorar <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="espacio-profundo.html" class="destination-card">
+                    <img src="img/espacio-profundo.png" alt="Galaxias y nebulosas" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="card-number">02</span>
+                        <div class="card-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <h3>Espacio profundo</h3>
+                        <p>Adéntrate en galaxias, nebulosas y agujeros negros.</p>
+                        <span class="card-link">
+                            Explorar <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="archivo-estelar.html" class="destination-card">
+                    <img src="img/archivo-estelar.png" alt="Estrellas y cuerpos celestes" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="card-number">03</span>
+                        <div class="card-icon">
+                            <i data-lucide="book-open"></i>
+                        </div>
+                        <h3>Archivo estelar</h3>
+                        <p>Consulta nuestra enciclopedia de cuerpos celestes y fenómenos astronómicos.</p>
+                        <span class="card-link">
+                            Descubrir <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="misiones.html" class="destination-card">
+                    <img src="img/misiones.png" alt="Astronauta en una misión espacial" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="card-number">04</span>
+                        <div class="card-icon">
+                            <i data-lucide="rocket"></i>
+                        </div>
+                        <h3>Misiones espaciales</h3>
+                        <p>Revive los grandes viajes de la humanidad hacia las estrellas.</p>
+                        <span class="card-link">
+                            Iniciar misión <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="laboratorio.html" class="destination-card">
+                    <img src="img/laboratorio.png" alt="Laboratorio científico espacial" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="card-number">05</span>
+                        <div class="card-icon">
+                            <i data-lucide="flask-conical"></i>
+                        </div>
+                        <h3>Laboratorio espacial</h3>
+                        <p>Experimenta con la gravedad, las distancias y las dimensiones del universo.</p>
+                        <span class="card-link">
+                            Experimentar <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="academia.html" class="destination-card">
+                    <img src="img/academia.png" alt="Nave espacial futurista" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <span class="card-number">06</span>
+                        <div class="card-icon">
+                            <i data-lucide="gamepad-2"></i>
+                        </div>
+                        <h3>Academia espacial</h3>
+                        <p>Completa desafíos, pilota naves y demuestra tus conocimientos.</p>
+                        <span class="card-link">
+                            Jugar <i data-lucide="arrow-up-right"></i>
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DATO CÓSMICO -->
+
+        <section class="fact-section section-container">
+
+            <div class="fact-panel">
+
+                <div class="fact-image"></div>
+
+                <div class="fact-content">
+
+                    <span class="section-tag">02 / CURIOSIDAD CÓSMICA</span>
+
+                    <h2>¿Sabías que...?</h2>
+
+                    <p id="spaceFact" aria-live="polite">
+                        La luz del Sol tarda aproximadamente
+                        8 minutos y 20 segundos en llegar a la Tierra.
+                    </p>
+
+                    <button class="btn btn-primary" id="newFact">
+                        <i data-lucide="refresh-cw"></i>
+                        Otro descubrimiento
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MENSAJE FINAL -->
+
+        <section class="final-section">
+
+            <div class="final-content">
+
+                <span class="section-tag">03 / PRÓXIMA FRONTERA</span>
+
+                <h2>Lo desconocido<br>te está esperando.</h2>
+
+                <p>
+                    El universo es mucho más grande de lo que imaginamos.
+                    Tu aventura apenas comienza.
+                </p>
+
+                <a href="espacio-profundo.html" class="btn btn-primary">
+                    Continuar explorando
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+
+                <a href="index.html" class="brand">
+                    <img src="img/logo.png" alt="DeepSpace">
+                    <span>DEEP<span class="accent">SPACE</span></span>
+                </a>
+
+                <p>
+                    Una plataforma educativa dedicada
+                    a la exploración y el conocimiento del universo.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+                <h3>Exploración</h3>
+                <a href="sistema-solar.html">Sistema solar</a>
+                <a href="espacio-profundo.html">Espacio profundo</a>
+                <a href="archivo-estelar.html">Archivo estelar</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Experiencias</h3>
+                <a href="misiones.html">Misiones espaciales</a>
+                <a href="laboratorio.html">Laboratorio</a>
+                <a href="academia.html">Academia espacial</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Fuentes científicas</h3>
+                <a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA</a>
+                <a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer">ESA</a>
+                <a href="https://science.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Science</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 DeepSpace. Proyecto educativo independiente.</span>
+            <span class="footer-status">
+                <span class="status-dot"></span>
+                EXPLORACIÓN ACTIVA
+            </span>
+        </div>
+
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

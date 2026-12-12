@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio profundo | DeepSpace</title>
+
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/espacio-profundo.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menú">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sistema-solar.html">Sistema solar</a></li>
+                <li><a href="espacio-profundo.html" class="active">Espacio profundo</a></li>
+                <li><a href="archivo-estelar.html">Archivo estelar</a></li>
+                <li><a href="misiones.html">Misiones</a></li>
+                <li><a href="laboratorio.html">Laboratorio</a></li>
+                <li><a href="academia.html">Academia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section class="deep-hero">
+
+            <div class="deep-hero-content">
+                <span class="section-tag">
+                    02 / MÁS ALLÁ DEL SISTEMA SOLAR
+                </span>
+
+                <h1>Más allá de <span>lo imaginable.</span></h1>
+
+                <p>
+                    Viaja entre galaxias, atraviesa nebulosas y descubre
+                    los fenómenos más extraordinarios del universo.
+                </p>
+
+                <a href="#explorador" class="btn btn-primary">
+                    <i data-lucide="telescope"></i>
+                    Explorar el universo
+                </a>
+            </div>
+
+            <div class="hero-coordinate">
+                <span>DEEPSPACE / EXPLORATION UNIT</span>
+                <strong>DESTINO: UNIVERSO PROFUNDO</strong>
+            </div>
+
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="cosmic-stats">
+
+            <article>
+                <i data-lucide="clock"></i>
+                <strong>13.800 M</strong>
+                <span>Años de antigüedad del universo</span>
+            </article>
+
+            <article>
+                <i data-lucide="orbit"></i>
+                <strong>93.000 M</strong>
+                <span>Años luz de diámetro observable</span>
+            </article>
+
+            <article>
+                <i data-lucide="sparkles"></i>
+                <strong>100.000 M+</strong>
+                <span>Estrellas estimadas en la Vía Láctea</span>
+            </article>
+
+            <article>
+                <i data-lucide="zap"></i>
+                <strong>299.792</strong>
+                <span>Km/s · Velocidad de la luz</span>
+            </article>
+
+        </section>
+
+        <!-- EXPLORADOR -->
+
+        <section class="deep-section" id="explorador">
+
+            <div class="section-heading">
+                <span class="section-tag">01 / EXPLORADOR CÓSMICO</span>
+                <h2>Destinos <span>extraordinarios</span></h2>
+                <p>
+                    Selecciona una categoría y descubre algunos de los
+                    objetos más fascinantes del cosmos.
+                </p>
+            </div>
+
+            <div class="cosmic-filters">
+                <button class="filter-btn active" data-filter="todos">
+                    Todos
+                </button>
+                <button class="filter-btn" data-filter="galaxia">
+                    Galaxias
+                </button>
+                <button class="filter-btn" data-filter="nebulosa">
+                    Nebulosas
+                </button>
+                <button class="filter-btn" data-filter="agujero">
+                    Agujeros negros
+                </button>
+                <button class="filter-btn" data-filter="estrella">
+                    Estrellas
+                </button>
+            </div>
+
+            <div id="cosmicGrid" class="cosmic-grid"></div>
+
+        </section>
+
+        <!-- SIMULADOR AGUJERO NEGRO -->
+
+        <section class="blackhole-section" id="agujero-negro">
+
+            <div class="section-heading">
+                <span class="section-tag">02 / FENÓMENOS EXTREMOS</span>
+                <h2>El límite de <span>la oscuridad.</span></h2>
+                <p>
+                    Explora una representación visual de un agujero negro
+                    y su disco de acreción.
+                </p>
+            </div>
+
+            <div class="blackhole-layout">
+
+                <div class="blackhole-viewport">
+
+                    <canvas id="blackholeCanvas"></canvas>
+
+                    <div class="blackhole-label">
+                        <span>DEEPSPACE / SIMULACIÓN</span>
+                        <strong>AGUJERO NEGRO</strong>
+                    </div>
+
+                    <div class="blackhole-status">
+                        <span></span>
+                        SIMULACIÓN VISUAL
+                    </div>
+
+                </div>
+
+                <aside class="blackhole-panel">
+
+                    <span class="section-tag">PANEL DE CONTROL</span>
+
+                    <h3>Configura el fenómeno</h3>
+
+                    <div class="control-group">
+                        <label for="blackholeMass">
+                            Masa simulada
+                            <strong id="massValue">10 M☉</strong>
+                        </label>
+
+                        <input type="range" id="blackholeMass"
+                            min="1" max="100" value="10">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="diskSpeed">
+                            Velocidad de animación
+                            <strong id="diskSpeedValue">1×</strong>
+                        </label>
+
+                        <input type="range" id="diskSpeed"
+                            min="0.1" max="5" step="0.1" value="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="diskAngle">
+                            Inclinación visual
+                            <strong id="angleValue">25°</strong>
+                        </label>
+
+                        <input type="range" id="diskAngle"
+                            min="0" max="90" value="25">
+                    </div>
+
+                    <div class="blackhole-data">
+                        <span>Radio de Schwarzschild</span>
+                        <strong id="schwarzschildValue">29,5 km</strong>
+                    </div>
+
+                    <button id="pauseBlackhole" class="btn btn-secondary">
+                        <i data-lucide="pause"></i>
+                        Pausar animación
+                    </button>
+
+                    <p class="small-note">
+                        M☉ representa una masa solar. El radio se calcula
+                        para un agujero negro sin rotación ni carga.
+                        La animación es ilustrativa.
+                    </p>
+
+                </aside>
+
+            </div>
+
+            <div class="blackhole-concepts">
+
+                <article>
+                    <i data-lucide="circle"></i>
+                    <h3>Horizonte de sucesos</h3>
+                    <p>
+                        Frontera a partir de la cual ninguna señal
+                        puede escapar hacia el exterior.
+                    </p>
+                </article>
+
+                <article>
+                    <i data-lucide="orbit"></i>
+                    <h3>Disco de acreción</h3>
+                    <p>
+                        Materia extremadamente caliente que gira
+                        alrededor del agujero negro.
+                    </p>
+                </article>
+
+                <article>
+                    <i data-lucide="waves"></i>
+                    <h3>Curvatura del espacio-tiempo</h3>
+                    <p>
+                        La gravedad extrema modifica la trayectoria
+                        de la materia y de la luz.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- COMPARADOR -->
+
+        <section class="deep-section" id="escala">
+
+            <div class="section-heading">
+                <span class="section-tag">03 / DIMENSIONES CÓSMICAS</span>
+                <h2>La escala del <span>universo</span></h2>
+                <p>
+                    Compara el diámetro de diferentes objetos
+                    astronómicos y descubre sus enormes diferencias.
+                </p>
+            </div>
+
+            <div class="scale-panel">
+
+                <div class="scale-selectors">
+
+                    <div>
+                        <label for="objectA">Objeto A</label>
+                        <select id="objectA"></select>
+                    </div>
+
+                    <i data-lucide="arrow-left-right"></i>
+
+                    <div>
+                        <label for="objectB">Objeto B</label>
+                        <select id="objectB"></select>
+                    </div>
+
+                </div>
+
+                <div class="scale-visual">
+
+                    <div class="scale-object">
+                        <div class="scale-circle" id="circleA"></div>
+                        <h3 id="nameA"></h3>
+                        <span id="sizeA"></span>
+                    </div>
+
+                    <div class="scale-object">
+                        <div class="scale-circle" id="circleB"></div>
+                        <h3 id="nameB"></h3>
+                        <span id="sizeB"></span>
+                    </div>
+
+                </div>
+
+                <div class="scale-result">
+                    <i data-lucide="ruler"></i>
+                    <p id="comparisonResult"></p>
+                </div>
+
+                <p class="small-note">
+                    Los círculos utilizan una escala logarítmica
+                    para mantener visibles los objetos pequeños.
+                    Los diámetros y las proporciones numéricas son aproximados.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- GALERÍA -->
+
+        <section class="deep-section" id="galeria">
+
+            <div class="section-heading">
+                <span class="section-tag">04 / ARCHIVO VISUAL</span>
+                <h2>Ventanas al <span>cosmos</span></h2>
+                <p>
+                    Una colección de imágenes astronómicas
+                    obtenidas por observatorios espaciales.
+                </p>
+            </div>
+
+            <div id="galleryGrid" class="space-gallery"></div>
+
+            <p class="small-note gallery-credit">
+                Los créditos de cada fotografía aparecen
+                en su ficha correspondiente.
+            </p>
+
+        </section>
+
+        <!-- CIERRE -->
+
+        <section class="deep-ending">
+
+            <span class="section-tag">EL UNIVERSO CONTINÚA</span>
+
+            <h2>Cada estrella tiene una historia.</h2>
+
+            <p>
+                Descubre cómo nacen, evolucionan y desaparecen
+                las estrellas en nuestro archivo estelar.
+            </p>
+
+            <a href="archivo-estelar.html" class="btn btn-primary">
+                Explorar archivo estelar
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- VENTANA DE INFORMACIÓN -->
+
+    <dialog id="cosmicModal" class="cosmic-modal">
+
+        <button id="closeCosmicModal" class="modal-close"
+            aria-label="Cerrar">
+            <i data-lucide="x"></i>
+        </button>
+
+        <img id="modalImage" src="img/espacio-profundo.png" alt="">
+
+        <div class="modal-content">
+
+            <span id="modalCategory" class="section-tag"></span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+
+            <div id="modalDetails" class="modal-details"></div>
+
+            <p id="modalCredit" class="small-note"></p>
+
+        </div>
+
+    </dialog>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+            <span>© 2026 DeepSpace · Proyecto educativo independiente.</span>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top"
+        aria-label="Volver arriba">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/script.js"></script>
+    <script src="js/espacio-profundo.js"></script>
+
+</body>
+</html>

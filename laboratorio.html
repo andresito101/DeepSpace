@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio espacial | DEEPSPACE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/laboratorio.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DEEPSPACE">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sistema-solar.html">Sistema solar</a></li>
+                <li><a href="espacio-profundo.html">Espacio profundo</a></li>
+                <li><a href="archivo-estelar.html">Archivo estelar</a></li>
+                <li><a href="misiones.html">Misiones</a></li>
+                <li><a href="laboratorio.html" class="active">Laboratorio</a></li>
+                <li><a href="academia.html">Academia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="lab-hero">
+            <div class="lab-hero-content">
+                <span class="lab-tag">
+                    <i data-lucide="flask-conical"></i>
+                    DEEPSPACE RESEARCH DIVISION
+                </span>
+
+                <h1>El universo es tu <span>laboratorio.</span></h1>
+
+                <p>
+                    Experimenta con las leyes que gobiernan el cosmos.
+                    Modifica variables, realiza simulaciones y descubre
+                    la física detrás del universo.
+                </p>
+
+                <a href="#experimentos" class="btn lab-btn">
+                    Iniciar experimentos
+                    <i data-lucide="arrow-down"></i>
+                </a>
+
+                <div class="lab-status">
+                    <span class="status-dot"></span>
+                    SISTEMAS OPERATIVOS
+                </div>
+            </div>
+        </section>
+
+        <section class="lab-stats">
+            <div><strong>08</strong><span>Experimentos</span></div>
+            <div><strong>09</strong><span>Cuerpos celestes</span></div>
+            <div><strong>299 792</strong><span>Velocidad de la luz (km/s)</span></div>
+            <div><strong>∞</strong><span>Posibilidades</span></div>
+        </section>
+
+        <section class="lab-section" id="experimentos">
+
+            <div class="lab-heading">
+                <span class="lab-tag">CENTRO DE INVESTIGACIÓN</span>
+                <h2>Selecciona un experimento</h2>
+                <p>Explora los diferentes módulos del laboratorio.</p>
+            </div>
+
+            <div class="experiment-grid">
+
+                <a href="#gravedad" class="experiment-card">
+                    <i data-lucide="arrow-down-to-line"></i>
+                    <small>EXP — 01</small>
+                    <h3>Gravedad</h3>
+                    <p>Simula el movimiento de objetos en diferentes mundos.</p>
+                </a>
+
+                <a href="#peso" class="experiment-card">
+                    <i data-lucide="scale"></i>
+                    <small>EXP — 02</small>
+                    <h3>Peso planetario</h3>
+                    <p>Calcula tu peso en otros cuerpos celestes.</p>
+                </a>
+
+                <a href="#orbitas" class="experiment-card">
+                    <i data-lucide="orbit"></i>
+                    <small>EXP — 03</small>
+                    <h3>Mecánica orbital</h3>
+                    <p>Controla la trayectoria de un satélite.</p>
+                </a>
+
+                <a href="#escape" class="experiment-card">
+                    <i data-lucide="rocket"></i>
+                    <small>EXP — 04</small>
+                    <h3>Velocidad de escape</h3>
+                    <p>Descubre cómo escapar de la gravedad.</p>
+                </a>
+
+                <a href="#asteroides" class="experiment-card">
+                    <i data-lucide="flame"></i>
+                    <small>EXP — 05</small>
+                    <h3>Impacto de asteroides</h3>
+                    <p>Calcula la energía de una colisión cósmica.</p>
+                </a>
+
+                <a href="#relatividad" class="experiment-card">
+                    <i data-lucide="clock"></i>
+                    <small>EXP — 06</small>
+                    <h3>Relatividad</h3>
+                    <p>Experimenta con la dilatación temporal.</p>
+                </a>
+
+                <a href="#distancias" class="experiment-card">
+                    <i data-lucide="route"></i>
+                    <small>EXP — 07</small>
+                    <h3>Viajes espaciales</h3>
+                    <p>Calcula tiempos de viaje por el universo.</p>
+                </a>
+
+                <a href="#luz" class="experiment-card">
+                    <i data-lucide="waves"></i>
+                    <small>EXP — 08</small>
+                    <h3>Espectro de luz</h3>
+                    <p>Investiga las ondas electromagnéticas.</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- EXPERIMENTO 01 -->
+
+        <section class="lab-section" id="gravedad">
+            <div class="lab-heading">
+                <span class="lab-tag">EXPERIMENTO 01</span>
+                <h2>Simulador de gravedad</h2>
+                <p>Observa cómo cambia el movimiento de un objeto según la gravedad.</p>
+            </div>
+
+            <div class="lab-workspace">
+                <div class="lab-visual">
+                    <div class="visual-header">
+                        <span>GRAVITY SIMULATION</span>
+                        <span class="live-label">● SIMULACIÓN</span>
+                    </div>
+
+                    <canvas id="gravityCanvas" width="850" height="450"></canvas>
+
+                    <div class="telemetry-grid">
+                        <div><small>ALTURA</small><strong id="gravityAltitude">0 m</strong></div>
+                        <div><small>VELOCIDAD</small><strong id="gravityVelocity">0 m/s</strong></div>
+                        <div><small>TIEMPO</small><strong id="gravityTime">0 s</strong></div>
+                    </div>
+                </div>
+
+                <div class="lab-controls">
+                    <h3><i data-lucide="sliders-horizontal"></i> Configuración</h3>
+
+                    <label for="gravityPlanet">Cuerpo celeste</label>
+                    <select id="gravityPlanet" class="planet-select"></select>
+
+                    <label>Altura inicial <span id="heightValue">50 m</span></label>
+                    <input type="range" id="gravityHeight" min="10" max="100" value="50">
+
+                    <label>Velocidad inicial <span id="velocityValue">10 m/s</span></label>
+                    <input type="range" id="gravityInitialVelocity" min="0" max="30" value="10">
+
+                    <label>Ángulo de lanzamiento <span id="angleValue">45°</span></label>
+                    <input type="range" id="gravityAngle" min="0" max="90" value="45">
+
+                    <div class="lab-result">
+                        <small>ACELERACIÓN GRAVITACIONAL</small>
+                        <strong id="gravityAcceleration">9.81 m/s²</strong>
+                    </div>
+
+                    <button class="lab-btn" id="launchObject">Lanzar objeto</button>
+                    <button class="lab-btn-outline" id="resetGravity">Reiniciar</button>
+                </div>
+            </div>
+
+            <div class="science-note">
+                <i data-lucide="info"></i>
+                <p>Modelo de movimiento parabólico sin resistencia atmosférica.</p>
+            </div>
+        </section>
+
+        <!-- EXPERIMENTO 02 -->
+
+        <section class="lab-section" id="peso">
+            <div class="lab-heading">
+                <span class="lab-tag">EXPERIMENTO 02</span>
+                <h2>¿Cuánto pesarías en otros planetas?</h2>
+                <p>Tu masa permanece constante, pero tu peso depende de la gravedad.</p>
+            </div>
+
+            <div class="mass-input-panel">
+                <label for="earthMass">Introduce tu masa en kilogramos</label>
+                <div class="mass-input">
+                    <input type="number" id="earthMass" min="1" max="1000" value="70">
+                    <span>kg</span>
+                </div>
+            </div>
+
+            <div class="weight-grid" id="weightGrid"></div>
+        </section>
+
+        <!-- EXPERIMENTO 03 -->
+
+        <section class="lab-section" id="orbitas">
+            <div class="lab-heading">
+                <span class="lab-tag">EXPERIMENTO 03</span>
+                <h2>Simulador de mecánica orbital</h2>
+                <p>Descubre cómo la velocidad determina la trayectoria de un satélite.</p>
+            </div>
+
+            <div class="lab-workspace">
+                <div class="lab-visual">
+                    <div class="visual-header">
+                        <span>ORBITAL DYNAMICS</span>
+                        <span class="live-label">● SIMULACIÓN</span>
+                    </div>
+
+                    <canvas id="orbitCanvas" width="850" height="500"></canvas>
+
+                    <div class="telemetry-grid">
+                        <div><small>ALTITUD</small><strong id="orbitAltitude">400 km</strong></div>
+                        <div><small>VELOCIDAD</small><strong id="orbitVelocity">7.67 km/s</strong></div>
+                        <div><small>ESTADO</small><strong id="orbitState">Preparado</strong></div>
+                    </div>
+                </div>
+
+                <div class="lab-controls">
+                    <h3>Parámetros orbitales</h3>
+
+                    <label>Altitud inicial <span id="orbitHeightValue">400 km</span></label>
+                    <input type="range" id="orbitHeight" min="200" max="20000" step="100" value="400">
+
+                    <label>Velocidad relativa <span id="orbitSpeedValue">100%</span></label>
+                    <input type="range" id="orbitSpeed" min="30" max="160" value="100">
+
+                    <label>Velocidad de simulación <span id="orbitTimeValue">100×</span></label>
+                    <input type="range" id="orbitTimeScale" min="10" max="500" value="100">
+
+                    <label class="check-control">
+                        <input type="checkbox" id="orbitTrail" checked>
+                        Mostrar trayectoria
+                    </label>
+
+                    <div class="lab-result">
+                        <small>VELOCIDAD CIRCULAR TEÓRICA</small>
+                        <strong id="circularVelocity">7.67 km/s</strong>
+                    </div>
+
+                    <button class="lab-btn" id="startOrbit">Iniciar órbita</button>
+                    <button class="lab-btn-outline" id="pauseOrbit">Pausar / continuar</button>
+                    <button class="lab-btn-outline" id="resetOrbit">Reiniciar</button>
+                </div>
+            </div>
+
+            <div class="science-note">
+                <i data-lucide="info"></i>
+                <p>Modelo gravitacional newtoniano de dos cuerpos. No incluye atmósfera ni perturbaciones externas.</p>
+            </div>
+        </section>
+
+        <!-- EXPERIMENTO 04 -->
+
+        <section class="lab-section" id="escape">
+            <div class="lab-heading">
+                <span class="lab-tag">EXPERIMENTO 04</span>
+                <h2>Velocidad de escape</h2>
+                <p>¿Qué velocidad necesita un objeto para escapar de un planeta?</p>
+            </div>
+
+            <div class="lab-workspace">
+                <div class="lab-visual">
+                    <div class="visual-header">
+                        <span>ESCAPE VELOCITY</span>
+                    </div>
+
+                    <canvas id="escapeCanvas" width="850" height="450"></canvas>
+
+                    <div class="escape-message" id="escapeMessage">
+                        Configura la velocidad de lanzamiento.
+                    </div>
+                </div>
+
+                <div class="lab-controls">
+                    <h3>Configuración de lanzamiento</h3>
+
+                    <label>Cuerpo celeste</label>
+                    <select id="escapePlanet" class="planet-select"></select>
+
+                    <label>Velocidad inicial <span id="escapeSpeedValue">8 km/s</span></label>
+                    <input type="range" id="escapeSpeed" min="1" max="80" step="0.1" value="8">
+
+                    <div class="lab-result">
+                        <small>VELOCIDAD DE ESCAPE</small>
+                        <strong id="escapeRequired">11.19 km/s</strong>
+                    </div>
+
+                    <button class="lab-btn" id="startEscape">Realizar lanzamiento</button>
+                    <button class="lab-btn-outline" id="resetEscape">Reiniciar</button>
+                </div>
+            </div>
+
+            <div class="formula-panel">
+                <span>ECUACIÓN DE VELOCIDAD DE ESCAPE</span>
+                <strong>v = √(2GM / r)</strong>
+                <p>G: constante gravitacional · M: masa · r: distancia al centro del planeta.</p>
+            </div>
+        </section>
+
+        <!-- EXPERIMENTO 05 -->
+
+        <section class="lab-section" id="asteroides">
+            <div class="lab-heading">
+                <span class="lab-tag">EXPERIMENTO 05</span>
+                <h2>Impacto de asteroides</h2>
+                <p>Investiga la energía cinética de los objetos que viajan por el espacio.</p>
+            </div>
+
+            <div class="lab-workspace">
+                <div class="lab-visual">
+                    <div class="visual-header">
+                        <span>ASTEROID IMPACT LAB</span>
+                    </div>
+
+                    <canvas id="impactCanvas" width="850" height="450"></canvas>
+
+                    <div class="telemetry-grid">
+                        <div><small>MASA</small><strong id="impactMass">—</strong></div>
+                        <div><small>ENERGÍA</small><strong id="impactEnergy">—</strong></div>
+                        <div><small>DIÁMETRO</small><strong id="impactDiameterResult">100 m</strong></div>
+                    </div>
+                </div>
+
+                <div class="lab-controls">
+                    <h3>Propiedades del asteroide</h3>
+
+                    <label>Diámetro <span id="impactSizeValue">100 m</span></label>
+                    <input type="range" id="impactSize" min="10" max="1000" step="10" value="100">
+
+                    <label>Velocidad <span id="impactSpeedValue">20 km/s</span></label>
+                    <input type="range" id="impactSpeed" min="11" max="72" value="20">
+
+                    <label>Composición</label>
+                    <select id="impactDensity">
+                        <option value="1000">Poroso / baja densidad</option>
+                        <option value="3000" selected>Rocoso</option>
+                        <option value="7800">Metálico</option>
+                    </select>
+
+                    <div class="lab-result">
+                        <small>ENERGÍA CINÉTICA ESTIMADA</small>
+                        <strong id="impactResult">—</strong>
+                    </div>
+
+                    <button class="lab-btn" id="startImpact">Visualizar impacto</button>
+                    <button class="lab-btn-outline" id="resetImpact">Reiniciar</button>
+                </div>
+            </div>
+
+            <div class="science-note">
+                <i data-lucide="info"></i>
+                <p>Se supone un asteroide esférico. La animación es ilustrativa y no predice daños ni dimensiones de cráteres.</p>
+            </div>
+        </section>
+
+        <!-- EXPERIMENTO 06 -->
+
+        <section class="lab-section" id="relatividad">
+            <div class="lab-heading">
+                <span class="lab-tag">EXPERIMENTO 06</span>
+                <h2>El tiempo no es absoluto</h2>
+                <p>Explora la dilatación temporal de la relatividad especial.</p>
+            </div>
+
+            <div class="relativity-panel">
+                <div class="clock-grid">
+
+                    <div class="clock-card">
+                        <i data-lucide="earth"></i>
+                        <h3>Observador terrestre</h3>
+                        <div class="digital-clock" id="earthClock">10.00</div>
+                        <span>AÑOS TRANSCURRIDOS</span>
+                    </div>
+
+                    <div class="clock-card">
+                        <i data-lucide="rocket"></i>
+                        <h3>Viajero espacial</h3>
+                        <div class="digital-clock" id="travelerClock">—</div>
+                        <span>AÑOS TRANSCURRIDOS</span>
+                    </div>
+
+                </div>
+
+                <div class="relativity-controls">
+                    <label>Velocidad de la nave <strong id="relativitySpeedValue">90% de c</strong></label>
+                    <input type="range" id="relativitySpeed" min="0" max="99.99" step="0.01" value="90">
+
+                    <label>Tiempo terrestre <strong id="relativityYearsValue">10 años</strong></label>
+                    <input type="range" id="relativityYears" min="1" max="100" value="10">
+                </div>
+
+                <div class="telemetry-grid">
+                    <div><small>VELOCIDAD</small><strong id="relativityKm">—</strong></div>
+                    <div><small>FACTOR DE LORENTZ</small><strong id="lorentzFactor">—</strong></div>
+                    <div><small>DIFERENCIA TEMPORAL</small><strong id="timeDifference">—</strong></div>
+                </div>
+            </div>
+
+            <div class="formula-panel">
+                <span>DILATACIÓN TEMPORAL</span>
+                <strong>Δτ = Δt √(1 − v²/c²)</strong>
+                <p>Modelo de velocidad constante respecto al observador terrestre.</p>
+            </div>
+        </section>
+
+        <!-- EXPERIMENTO 07 -->
+
+        <section class="lab-section" id="distancias">
+            <div class="lab-heading">
+                <span class="lab-tag">EXPERIMENTO 07</span>
+                <h2>Calculadora de viajes espaciales</h2>
+                <p>Comprueba la inmensidad de las distancias cósmicas.</p>
+            </div>
+
+            <div class="travel-panel">
+
+                <div class="travel-controls">
+                    <label>Destino</label>
+                    <select id="travelDestination">
+                        <option value="384400">Luna</option>
+                        <option value="225000000">Marte</option>
+                        <option value="628000000">Júpiter</option>
+                        <option value="1400000000">Saturno</option>
+                        <option value="5900000000">Plutón</option>
+                        <option value="40140000000000">Próxima Centauri</option>
+                        <option value="946073047258080000">Escala de la Vía Láctea</option>
+                        <option value="23651826181452000000">Andrómeda</option>
+                    </select>
+
+                    <label>Medio de transporte</label>
+                    <select id="travelVehicle">
+                        <option value="100">Automóvil — 100 km/h</option>
+                        <option value="900">Avión — 900 km/h</option>
+                        <option value="27600">Nave orbital — 27 600 km/h</option>
+                        <option value="61000">Voyager 1 — 61 000 km/h</option>
+                        <option value="690000">Parker Solar Probe — 690 000 km/h</option>
+                        <option value="107925284.88">10% de la velocidad de la luz</option>
+                        <option value="1079252848.8">Velocidad de la luz</option>
+                    </select>
+                </div>
+
+                <div class="travel-visual">
+                    <div class="travel-earth">
+                        <img src="texturas/tierra.jpg" alt="Tierra">
+                    </div>
+
+                    <div class="travel-route">
+                        <i data-lucide="rocket"></i>
+                    </div>
+
+                    <div class="travel-target">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                </div>
+
+                <div class="travel-result">
+                    <small>TIEMPO ESTIMADO DE VIAJE</small>
+                    <strong id="travelTime">—</strong>
+                    <p id="travelDistance">—</p>
+                </div>
+            </div>
+
+            <div class="science-note">
+                <i data-lucide="info"></i>
+                <p>Distancias aproximadas y velocidad constante. No considera aceleración, trayectorias reales ni movimiento planetario. La velocidad de la luz se incluye como referencia.</p>
+            </div>
+        </section>
+
+        <!-- EXPERIMENTO 08 -->
+
+        <section class="lab-section" id="luz">
+            <div class="lab-heading">
+                <span class="lab-tag">EXPERIMENTO 08</span>
+                <h2>Laboratorio electromagnético</h2>
+                <p>Explora la relación entre frecuencia, energía y longitud de onda.</p>
+            </div>
+
+            <div class="lab-workspace">
+                <div class="lab-visual">
+                    <div class="visual-header">
+                        <span>ELECTROMAGNETIC WAVE</span>
+                    </div>
+
+                    <canvas id="waveCanvas" width="850" height="400"></canvas>
+
+                    <div class="spectrum-bar">
+                        <span>Radio</span>
+                        <span>Microondas</span>
+                        <span>IR</span>
+                        <span>Visible</span>
+                        <span>UV</span>
+                        <span>Rayos X</span>
+                        <span>Gamma</span>
+                    </div>
+                </div>
+
+                <div class="lab-controls">
+                    <h3>Propiedades de la onda</h3>
+
+                    <label>Frecuencia (escala logarítmica)</label>
+                    <input type="range" id="waveFrequency" min="3" max="22" step="0.01" value="14.74">
+
+                    <div class="lab-result">
+                        <small>TIPO DE RADIACIÓN</small>
+                        <strong id="waveType">Luz visible</strong>
+                    </div>
+
+                    <div class="wave-data">
+                        <div><small>Frecuencia</small><strong id="waveHz">—</strong></div>
+                        <div><small>Longitud de onda</small><strong id="waveLength">—</strong></div>
+                        <div><small>Energía del fotón</small><strong id="waveEnergy">—</strong></div>
+                    </div>
+
+                    <button class="lab-btn-outline" id="pauseWave">Pausar / continuar</button>
+                </div>
+            </div>
+
+            <div class="science-note">
+                <i data-lucide="info"></i>
+                <p>La representación de las ondas está escalada para facilitar su visualización.</p>
+            </div>
+        </section>
+
+        <section class="lab-ending">
+            <span class="lab-tag">SIGUIENTE DESTINO</span>
+            <h2>El conocimiento es solo el comienzo.</h2>
+            <p>Pon a prueba todo lo que has aprendido en la Academia DEEPSPACE.</p>
+            <a href="academia.html" class="btn lab-btn">
+                Entrar a la academia
+                <i data-lucide="arrow-right"></i>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DEEPSPACE">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+            <p>Explorando el universo a través de la ciencia y la tecnología.</p>
+            <p>Proyecto educativo DEEPSPACE.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+    <script src="js/laboratorio.js"></script>
+
+</body>
+</html>

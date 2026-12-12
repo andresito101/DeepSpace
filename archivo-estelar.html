@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivo estelar | DeepSpace</title>
+
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/archivo-estelar.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menú">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sistema-solar.html">Sistema solar</a></li>
+                <li><a href="espacio-profundo.html">Espacio profundo</a></li>
+                <li><a href="archivo-estelar.html" class="active">Archivo estelar</a></li>
+                <li><a href="misiones.html">Misiones</a></li>
+                <li><a href="laboratorio.html">Laboratorio</a></li>
+                <li><a href="academia.html">Academia</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section class="stellar-hero">
+
+            <div class="stellar-hero-content">
+
+                <span class="section-tag">
+                    03 / ARCHIVO ESTELAR
+                </span>
+
+                <h1>Somos polvo de <span>estrellas.</span></h1>
+
+                <p>
+                    Desde las pequeñas enanas rojas hasta las
+                    gigantescas supergigantes azules. Descubre
+                    el origen, la evolución y el destino de las estrellas.
+                </p>
+
+                <div class="stellar-actions">
+
+                    <a href="#catalogo" class="btn btn-primary">
+                        <i data-lucide="database"></i>
+                        Consultar archivo
+                    </a>
+
+                    <a href="#evolucion" class="btn btn-secondary">
+                        <i data-lucide="orbit"></i>
+                        Evolución estelar
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="stellar-coordinate">
+                DEEPSPACE / STELLAR DATABASE
+            </div>
+
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="stellar-stats">
+
+            <article>
+                <i data-lucide="sun"></i>
+                <strong>7</strong>
+                <span>Clases espectrales principales</span>
+            </article>
+
+            <article>
+                <i data-lucide="thermometer"></i>
+                <strong>5.772 K</strong>
+                <span>Temperatura efectiva del Sol</span>
+            </article>
+
+            <article>
+                <i data-lucide="clock"></i>
+                <strong>4.600 M</strong>
+                <span>Años de antigüedad del Sol</span>
+            </article>
+
+            <article>
+                <i data-lucide="sparkles"></i>
+                <strong>100.000 M+</strong>
+                <span>Estrellas estimadas en nuestra galaxia</span>
+            </article>
+
+        </section>
+
+        <!-- CLASIFICACIÓN ESPECTRAL -->
+
+        <section class="stellar-section" id="clasificacion">
+
+            <div class="section-heading">
+                <span class="section-tag">01 / CLASIFICACIÓN</span>
+                <h2>El espectro de <span>las estrellas</span></h2>
+                <p>
+                    El color de una estrella está relacionado
+                    con su temperatura superficial.
+                    Explora las siete clases espectrales principales.
+                </p>
+            </div>
+
+            <div class="spectral-buttons" id="spectralButtons"></div>
+
+            <div class="spectral-panel">
+
+                <div class="spectral-visual">
+
+                    <div class="spectral-star" id="spectralStar"></div>
+
+                    <span id="spectralVisualLabel">CLASE G</span>
+
+                </div>
+
+                <div class="spectral-information">
+
+                    <span class="section-tag">ANÁLISIS ESPECTRAL</span>
+
+                    <h3 id="spectralName"></h3>
+                    <p id="spectralDescription"></p>
+
+                    <div class="stellar-data-grid">
+
+                        <div>
+                            <span>Temperatura</span>
+                            <strong id="spectralTemperature"></strong>
+                        </div>
+
+                        <div>
+                            <span>Color</span>
+                            <strong id="spectralColor"></strong>
+                        </div>
+
+                        <div>
+                            <span>Ejemplo</span>
+                            <strong id="spectralExample"></strong>
+                        </div>
+
+                        <div>
+                            <span>Frecuencia relativa</span>
+                            <strong id="spectralFrequency"></strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO ESTELAR -->
+
+        <section class="stellar-section" id="catalogo">
+
+            <div class="section-heading">
+                <span class="section-tag">02 / BASE DE DATOS</span>
+                <h2>Catálogo <span>estelar</span></h2>
+                <p>
+                    Consulta las propiedades de algunas de
+                    las estrellas más conocidas del universo.
+                </p>
+            </div>
+
+            <div class="catalog-toolbar">
+
+                <div class="stellar-search">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="starSearch"
+                        placeholder="Buscar una estrella..."
+                        aria-label="Buscar una estrella">
+                </div>
+
+                <select id="starFilter" aria-label="Filtrar estrellas">
+                    <option value="todos">Todas las clasificaciones</option>
+                    <option value="principal">Secuencia principal</option>
+                    <option value="gigante">Gigantes</option>
+                    <option value="supergigante">Supergigantes</option>
+                    <option value="enana">Enanas blancas</option>
+                </select>
+
+            </div>
+
+            <p class="catalog-count" id="starCount"></p>
+
+            <div class="stellar-grid" id="stellarGrid"></div>
+
+        </section>
+
+        <!-- EVOLUCIÓN ESTELAR -->
+
+        <section class="evolution-section" id="evolucion">
+
+            <div class="section-heading">
+                <span class="section-tag">03 / CICLO DE VIDA</span>
+                <h2>El nacimiento y la <span>muerte estelar</span></h2>
+                <p>
+                    La masa inicial de una estrella determina
+                    gran parte de su evolución y destino.
+                </p>
+            </div>
+
+            <div class="evolution-layout">
+
+                <aside class="evolution-controls">
+
+                    <span class="section-tag">CONFIGURACIÓN</span>
+
+                    <h3>Construye una estrella</h3>
+
+                    <label for="initialMass">
+                        Masa inicial
+                        <strong id="initialMassValue">1 M☉</strong>
+                    </label>
+
+                    <input type="range" id="initialMass"
+                        min="0.5" max="30" step="0.5" value="1">
+
+                    <div class="mass-labels">
+                        <span>0,5 M☉</span>
+                        <span>30 M☉</span>
+                    </div>
+
+                    <div class="evolution-summary">
+                        <span>Destino probable</span>
+                        <strong id="stellarDestiny"></strong>
+                    </div>
+
+                    <div class="evolution-summary">
+                        <span>Vida en secuencia principal</span>
+                        <strong id="stellarLifetime"></strong>
+                    </div>
+
+                    <button id="playEvolution" class="btn btn-primary">
+                        <i data-lucide="play"></i>
+                        Reproducir evolución
+                    </button>
+
+                    <p class="stellar-note">
+                        Modelo educativo simplificado.
+                        La composición, rotación y pérdida de masa
+                        también influyen en la evolución real.
+                    </p>
+
+                </aside>
+
+                <div class="evolution-display">
+
+                    <img id="evolutionImage"
+                        src="img/protoestrella.png"
+                        alt="Etapa de evolución estelar">
+
+                    <div class="evolution-overlay">
+
+                        <span id="evolutionStep"></span>
+                        <h3 id="evolutionTitle"></h3>
+                        <p id="evolutionDescription"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="evolutionTimeline" class="evolution-timeline"></div>
+
+        </section>
+
+        <!-- DIAGRAMA H-R -->
+
+        <section class="stellar-section" id="diagrama">
+
+            <div class="section-heading">
+                <span class="section-tag">04 / ASTROFÍSICA</span>
+                <h2>Diagrama <span>Hertzsprung-Russell</span></h2>
+                <p>
+                    Explora la relación entre la temperatura
+                    y la luminosidad de las estrellas.
+                </p>
+            </div>
+
+            <div class="hr-layout">
+
+                <div class="hr-chart">
+
+                    <div class="hr-chart-header">
+                        <span>DEEPSPACE / STELLAR ANALYSIS</span>
+                        <strong>DIAGRAMA H-R</strong>
+                    </div>
+
+                    <canvas id="hrCanvas"
+                        aria-label="Diagrama de temperatura y luminosidad estelar">
+                    </canvas>
+
+                    <p class="stellar-note">
+                        Ejes logarítmicos. Temperatura decreciente
+                        de izquierda a derecha.
+                    </p>
+
+                </div>
+
+                <aside class="hr-information">
+
+                    <span class="section-tag">ESTRELLA SELECCIONADA</span>
+
+                    <select id="hrStarSelect"
+                        aria-label="Seleccionar estrella del diagrama">
+                    </select>
+
+                    <div class="hr-star-preview" id="hrStarPreview"></div>
+
+                    <h3 id="hrStarName"></h3>
+
+                    <div class="hr-data">
+                        <span>Temperatura</span>
+                        <strong id="hrTemperature"></strong>
+                    </div>
+
+                    <div class="hr-data">
+                        <span>Luminosidad</span>
+                        <strong id="hrLuminosity"></strong>
+                    </div>
+
+                    <div class="hr-data">
+                        <span>Clasificación</span>
+                        <strong id="hrClassification"></strong>
+                    </div>
+
+                    <p class="stellar-note">
+                        Selecciona una estrella en el gráfico
+                        o mediante el selector.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- COMPARADOR -->
+
+        <section class="stellar-section" id="comparador">
+
+            <div class="section-heading">
+                <span class="section-tag">05 / ANÁLISIS COMPARATIVO</span>
+                <h2>Estrella <span>contra estrella</span></h2>
+                <p>
+                    Compara las propiedades físicas de dos estrellas.
+                </p>
+            </div>
+
+            <div class="stellar-comparator">
+
+                <div class="compare-selectors">
+
+                    <select id="compareStarA"
+                        aria-label="Primera estrella">
+                    </select>
+
+                    <span>VS</span>
+
+                    <select id="compareStarB"
+                        aria-label="Segunda estrella">
+                    </select>
+
+                </div>
+
+                <div class="compare-stars">
+
+                    <div>
+                        <div class="compare-sphere" id="compareSphereA"></div>
+                        <h3 id="compareNameA"></h3>
+                    </div>
+
+                    <div>
+                        <div class="compare-sphere" id="compareSphereB"></div>
+                        <h3 id="compareNameB"></h3>
+                    </div>
+
+                </div>
+
+                <div id="compareMetrics"></div>
+
+                <p class="stellar-note">
+                    Los tamaños visuales y las barras están comprimidos
+                    logarítmicamente. Los valores físicos son aproximados.
+                    M☉, R☉ y L☉ representan unidades solares.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CIERRE -->
+
+        <section class="stellar-ending">
+
+            <span class="section-tag">LA EXPLORACIÓN CONTINÚA</span>
+
+            <h2>El siguiente destino está más allá.</h2>
+
+            <p>
+                Descubre las misiones que han llevado a la humanidad
+                a explorar el universo.
+            </p>
+
+            <a href="misiones.html" class="btn btn-primary">
+                Explorar misiones
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL -->
+
+    <dialog id="starModal" class="star-modal">
+
+        <button id="closeStarModal" class="star-modal-close"
+            aria-label="Cerrar">
+            <i data-lucide="x"></i>
+        </button>
+
+        <div class="modal-star-visual">
+            <div id="modalStarSphere"></div>
+        </div>
+
+        <div class="star-modal-content">
+
+            <span class="section-tag" id="modalStarType"></span>
+            <h2 id="modalStarName"></h2>
+            <p id="modalStarDescription"></p>
+
+            <div class="stellar-data-grid" id="modalStarData"></div>
+
+        </div>
+
+    </dialog>
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <span>© 2026 DeepSpace · Proyecto educativo independiente.</span>
+
+        </div>
+
+    </footer>
+
+    <button id="backToTop" class="back-to-top"
+        aria-label="Volver arriba">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/script.js"></script>
+    <script src="js/archivo-estelar.js"></script>
+
+</body>
+</html>

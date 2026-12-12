@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema solar | DeepSpace</title>
+
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/sistema-solar.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navLinks">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sistema-solar.html" class="active">Sistema solar</a></li>
+                <li><a href="espacio-profundo.html">Espacio profundo</a></li>
+                <li><a href="archivo-estelar.html">Archivo estelar</a></li>
+                <li><a href="misiones.html">Misiones</a></li>
+                <li><a href="laboratorio.html">Laboratorio</a></li>
+                <li><a href="academia.html">Academia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="solar-hero">
+            <span class="section-tag">01 / EXPLORACIÓN PLANETARIA</span>
+            <h1>Explora el <span>sistema solar.</span></h1>
+            <p>
+                Nueve cuerpos principales, miles de millones de años
+                de historia y un universo por descubrir.
+            </p>
+            <a href="#simulador" class="btn btn-primary">
+                <i data-lucide="orbit"></i>
+                Iniciar exploración 3D
+            </a>
+        </section>
+
+        <section class="solar-container" id="simulador">
+
+            <div class="simulator-heading">
+                <div>
+                    <span class="section-tag">MÓDULO DE EXPLORACIÓN / 001</span>
+                    <h2>Simulador orbital</h2>
+                </div>
+                <div class="simulation-status">
+                    <span class="status-dot"></span>
+                    SISTEMA OPERATIVO
+                </div>
+            </div>
+
+            <div class="simulator-layout" id="simulatorLayout">
+
+                <aside class="planet-navigation">
+                    <h3>Destinos</h3>
+                    <p>Selecciona un cuerpo celeste.</p>
+                    <div id="planetList"></div>
+                </aside>
+
+                <div class="viewport">
+
+                    <div id="solarScene"></div>
+
+                    <div class="viewport-label">
+                        <span>DEEPSPACE / LIVE 3D</span>
+                        <strong id="currentTarget">Sistema solar</strong>
+                    </div>
+
+                    <div class="viewport-actions">
+                        <button id="resetCamera" title="Restablecer cámara" aria-label="Restablecer cámara">
+                            <i data-lucide="scan"></i>
+                        </button>
+
+                        <button id="fullscreen" title="Pantalla completa" aria-label="Pantalla completa">
+                            <i data-lucide="maximize"></i>
+                        </button>
+                    </div>
+
+                    <div class="scene-help">
+                        <i data-lucide="mouse"></i>
+                        Arrastra para girar · Rueda para acercar
+                    </div>
+
+                    <div class="simulation-controls">
+
+                        <button id="pauseSimulation" aria-label="Pausar simulación">
+                            <i data-lucide="pause"></i>
+                        </button>
+
+                        <div class="speed-control">
+                            <label for="simulationSpeed">
+                                Velocidad
+                                <strong id="speedValue">1×</strong>
+                            </label>
+                            <input type="range" id="simulationSpeed" min="0.1" max="10" step="0.1" value="1">
+                        </div>
+
+                        <label class="orbit-toggle">
+                            <input type="checkbox" id="showOrbits" checked>
+                            Órbitas
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <aside class="planet-information">
+
+                    <span class="section-tag">FICHA ASTRONÓMICA</span>
+
+                    <div class="planet-preview" id="planetPreview"></div>
+
+                    <span id="planetType" class="planet-type">ESTRELLA</span>
+
+                    <h2 id="planetName">Sol</h2>
+
+                    <p id="planetDescription"></p>
+
+                    <div class="planet-data">
+
+                        <div class="data-item">
+                            <i data-lucide="ruler"></i>
+                            <div>
+                                <span>Diámetro</span>
+                                <strong id="planetDiameter"></strong>
+                            </div>
+                        </div>
+
+                        <div class="data-item">
+                            <i data-lucide="thermometer"></i>
+                            <div>
+                                <span>Temperatura de referencia</span>
+                                <strong id="planetTemperature"></strong>
+                            </div>
+                        </div>
+
+                        <div class="data-item">
+                            <i data-lucide="arrow-down-to-line"></i>
+                            <div>
+                                <span>Gravedad</span>
+                                <strong id="planetGravity"></strong>
+                            </div>
+                        </div>
+
+                        <div class="data-item">
+                            <i data-lucide="sun"></i>
+                            <div>
+                                <span>Distancia media al Sol</span>
+                                <strong id="planetDistance"></strong>
+                            </div>
+                        </div>
+
+                        <div class="data-item">
+                            <i data-lucide="clock"></i>
+                            <div>
+                                <span>Periodo orbital</span>
+                                <strong id="planetYear"></strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <p class="simulation-note">
+                <i data-lucide="info"></i>
+                Simulación educativa. Los tamaños, distancias y velocidades
+                orbitales están adaptados para facilitar la visualización.
+            </p>
+
+        </section>
+
+        <section class="section-container planet-catalog">
+
+            <div class="section-heading">
+                <span class="section-tag">02 / GUÍA PLANETARIA</span>
+                <h2>Conoce nuestros <span>vecinos cósmicos</span></h2>
+                <p>
+                    Desde los mundos rocosos hasta los gigantes gaseosos
+                    y helados del sistema solar.
+                </p>
+            </div>
+
+            <div id="planetCatalog" class="planet-catalog-grid"></div>
+
+        </section>
+
+        <section class="solar-ending">
+            <span class="section-tag">03 / MÁS ALLÁ DEL SOL</span>
+            <h2>El viaje apenas comienza.</h2>
+            <p>Descubre qué existe más allá de nuestro sistema planetario.</p>
+            <a href="espacio-profundo.html" class="btn btn-primary">
+                Explorar espacio profundo
+                <i data-lucide="arrow-right"></i>
+            </a>
+        </section>
+
+    </main>
+
+    <p style="text-align:center; color:var(--muted);
+          font-size:12px; margin-top:20px;">
+        Texturas planetarias:
+        <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">
+            Solar System Scope
+        </a>
+        · Licencia
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+        </a>
+    </p>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+            <span>© 2026 DeepSpace · Proyecto educativo independiente.</span>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/sistema-solar.js"></script>
+
+</body>
+
+</html>

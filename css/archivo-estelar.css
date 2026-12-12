@@ -1,0 +1,919 @@
+
+:root {
+    --stellar-gold: #f4c77c;
+    --stellar-blue: #91b8ff;
+}
+
+/* PORTADA */
+
+.stellar-hero {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 100px 7%;
+    background:
+        linear-gradient(90deg, #030711fa, #03071180, #03071115),
+        url('../img/estelar-portada.png') center / cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.stellar-hero-content {
+    max-width: 780px;
+}
+
+.stellar-hero h1 {
+    font-family: var(--font-title);
+    font-size: clamp(35px, 6vw, 78px);
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.stellar-hero h1 span,
+.stellar-section h2 span,
+.evolution-section h2 span {
+    background: linear-gradient(90deg, #f4c77c, #fff0ce, #91b8ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.stellar-hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.stellar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.stellar-coordinate {
+    position: absolute;
+    right: 5%;
+    bottom: 25px;
+    color: var(--stellar-gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ESTADÍSTICAS */
+
+.stellar-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--bg-secondary);
+    padding: 35px 5%;
+    border-bottom: 1px solid var(--border);
+}
+
+.stellar-stats article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 20px;
+    border-right: 1px solid var(--border);
+}
+
+.stellar-stats article:last-child {
+    border-right: none;
+}
+
+.stellar-stats svg {
+    color: var(--stellar-gold);
+}
+
+.stellar-stats strong {
+    font-family: var(--font-title);
+    font-size: clamp(18px, 2.5vw, 28px);
+}
+
+.stellar-stats span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* SECCIONES */
+
+.stellar-section {
+    max-width: 1450px;
+    padding: 90px 5%;
+    margin: auto;
+}
+
+.stellar-note {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+/* CLASIFICACIÓN ESPECTRAL */
+
+.spectral-buttons {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    margin: 40px 0 20px;
+}
+
+.spectral-button {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 20px 8px;
+    text-align: center;
+    transition: 0.25s;
+}
+
+.spectral-button:hover,
+.spectral-button.active {
+    border-color: var(--star-color);
+    background: #172035;
+    transform: translateY(-3px);
+}
+
+.spectral-button strong {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 25px;
+    color: var(--star-color);
+}
+
+.spectral-button span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.spectral-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.spectral-visual {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    background: radial-gradient(ellipse, #101b30, #02040a 75%);
+}
+
+.spectral-star {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    transition: background 0.5s, box-shadow 0.5s;
+    animation: stellarPulse 5s ease-in-out infinite;
+}
+
+.spectral-visual > span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+}
+
+.spectral-information {
+    padding: 45px;
+}
+
+.spectral-information h3 {
+    font-family: var(--font-title);
+    font-size: 26px;
+    margin: 20px 0;
+}
+
+.spectral-information > p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.stellar-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stellar-data-grid > div {
+    padding: 18px;
+    background: #ffffff04;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.stellar-data-grid span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.stellar-data-grid strong {
+    font-size: 15px;
+}
+
+/* CATÁLOGO */
+
+.catalog-toolbar {
+    display: flex;
+    gap: 15px;
+    margin: 40px 0 15px;
+}
+
+.stellar-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    padding: 0 18px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.stellar-search svg {
+    color: var(--muted);
+    width: 20px;
+}
+
+.stellar-search input {
+    width: 100%;
+    padding: 15px 0;
+    border: none;
+    background: transparent;
+    color: var(--white);
+    outline: none;
+    font-family: var(--font-body);
+}
+
+.catalog-toolbar select,
+.hr-information select,
+.compare-selectors select {
+    background: var(--bg-secondary);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: var(--font-body);
+}
+
+.catalog-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.stellar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stellar-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.stellar-card:hover {
+    border-color: var(--stellar-gold);
+    transform: translateY(-5px);
+}
+
+.stellar-card-visual {
+    height: 200px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse, #131c2d, #02040a);
+}
+
+.stellar-card-sphere {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    transition: transform 0.5s;
+}
+
+.stellar-card:hover .stellar-card-sphere {
+    transform: scale(1.12);
+}
+
+.stellar-card-content {
+    padding: 22px;
+}
+
+.stellar-card-content > span {
+    font-size: 10px;
+    color: var(--stellar-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stellar-card h3 {
+    font-family: var(--font-title);
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+.stellar-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stellar-card button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    color: var(--stellar-gold);
+    border: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.stellar-card button svg {
+    width: 15px;
+}
+
+.empty-stars {
+    grid-column: 1 / -1;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+/* EVOLUCIÓN ESTELAR */
+
+.evolution-section {
+    padding: 90px 5%;
+    background: #050812;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.evolution-layout {
+    max-width: 1350px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.evolution-controls {
+    background: var(--bg-secondary);
+    padding: 30px 25px;
+}
+
+.evolution-controls h3 {
+    font-family: var(--font-title);
+    font-size: 19px;
+    margin: 18px 0 30px;
+}
+
+.evolution-controls label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.evolution-controls label strong {
+    color: var(--stellar-gold);
+}
+
+.evolution-controls input {
+    width: 100%;
+    accent-color: var(--stellar-gold);
+    margin: 18px 0 8px;
+}
+
+.mass-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 25px;
+}
+
+.evolution-summary {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.evolution-summary span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.evolution-summary strong {
+    color: var(--stellar-gold);
+    font-size: 15px;
+}
+
+#playEvolution {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.evolution-display {
+    position: relative;
+    min-height: 520px;
+    background: #030711;
+    overflow: hidden;
+}
+
+.evolution-display > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.evolution-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 80px 35px 35px;
+    background: linear-gradient(transparent, #030711f5);
+}
+
+.evolution-overlay > span {
+    color: var(--stellar-gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.evolution-overlay h3 {
+    font-family: var(--font-title);
+    font-size: clamp(22px, 4vw, 36px);
+    margin: 15px 0;
+}
+
+.evolution-overlay p {
+    color: var(--muted);
+    max-width: 700px;
+    line-height: 1.7;
+}
+
+.evolution-timeline {
+    max-width: 1350px;
+    margin: 20px auto 0;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.evolution-stage {
+    flex: 1;
+    min-width: 135px;
+    padding: 20px 12px;
+    text-align: left;
+    background: var(--bg-secondary);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.evolution-stage.active {
+    border-color: var(--stellar-gold);
+    color: var(--white);
+    background: #f4c77c10;
+}
+
+.evolution-stage span {
+    display: block;
+    font-size: 10px;
+    color: var(--stellar-gold);
+    margin-bottom: 10px;
+}
+
+/* DIAGRAMA H-R */
+
+.hr-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    margin-top: 40px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.hr-chart {
+    background: #040812;
+    padding: 25px;
+    min-width: 0;
+}
+
+.hr-chart-header span {
+    display: block;
+    color: var(--stellar-gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hr-chart-header strong {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+#hrCanvas {
+    display: block;
+    width: 100%;
+    height: 470px;
+    margin-top: 20px;
+    cursor: crosshair;
+}
+
+.hr-information {
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border);
+    padding: 25px;
+}
+
+.hr-information select {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.hr-star-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 40px auto;
+}
+
+.hr-information h3 {
+    font-family: var(--font-title);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hr-data {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.hr-data span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.hr-data strong {
+    font-size: 15px;
+}
+
+/* COMPARADOR */
+
+.stellar-comparator {
+    padding: 35px;
+    margin-top: 40px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.compare-selectors {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.compare-selectors select {
+    width: 40%;
+}
+
+.compare-selectors > span {
+    font-family: var(--font-title);
+    color: var(--stellar-gold);
+}
+
+.compare-stars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 40px 0;
+    min-height: 310px;
+    align-items: center;
+}
+
+.compare-stars > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+    min-width: 0;
+}
+
+.compare-stars h3 {
+    font-family: var(--font-title);
+    font-size: 17px;
+}
+
+.compare-sphere {
+    border-radius: 50%;
+    max-width: 100%;
+    transition: width 0.4s, height 0.4s;
+}
+
+.compare-metric {
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+}
+
+.compare-metric > h4 {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.metric-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.metric-values strong {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.metric-track {
+    height: 7px;
+    background: #ffffff0a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.metric-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s;
+}
+
+/* MODAL */
+
+.star-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(700px, 92vw);
+    max-height: 90vh;
+    overflow: auto;
+    background: var(--bg-secondary);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.star-modal::backdrop {
+    background: #000c;
+    backdrop-filter: blur(7px);
+}
+
+.star-modal-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #030711cc;
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.modal-star-visual {
+    height: 260px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse, #141d30, #02040a);
+}
+
+#modalStarSphere {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+}
+
+.star-modal-content {
+    padding: 30px;
+}
+
+.star-modal-content h2 {
+    font-family: var(--font-title);
+    margin: 15px 0;
+}
+
+.star-modal-content > p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* CIERRE */
+
+.stellar-ending {
+    padding: 110px 6%;
+    text-align: center;
+    background:
+        linear-gradient(#03071170, #030711ed),
+        url('../img/estelar-final.png') center / cover;
+}
+
+.stellar-ending h2 {
+    font-family: var(--font-title);
+    font-size: clamp(25px, 4vw, 45px);
+    margin: 20px 0;
+}
+
+.stellar-ending p {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+@keyframes stellarPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .stellar-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hr-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hr-information {
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .stellar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stellar-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stellar-stats article {
+        border: none;
+    }
+
+    .spectral-panel,
+    .evolution-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .spectral-buttons {
+        gap: 5px;
+    }
+
+    .spectral-button {
+        padding: 15px 3px;
+    }
+
+    .spectral-button span {
+        display: none;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .stellar-hero {
+        min-height: 550px;
+    }
+
+    .stellar-coordinate {
+        display: none;
+    }
+
+    .stellar-section,
+    .evolution-section {
+        padding: 60px 5%;
+    }
+
+    .spectral-information {
+        padding: 25px;
+    }
+
+    .spectral-visual {
+        min-height: 320px;
+    }
+
+    .catalog-toolbar {
+        flex-direction: column;
+    }
+
+    .stellar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .evolution-display {
+        min-height: 430px;
+    }
+
+    .evolution-overlay {
+        padding: 60px 20px 20px;
+    }
+
+    .hr-chart {
+        padding: 12px;
+    }
+
+    #hrCanvas {
+        height: 380px;
+    }
+
+    .stellar-comparator {
+        padding: 20px 12px;
+    }
+
+    .compare-selectors {
+        gap: 8px;
+    }
+
+    .compare-selectors select {
+        width: 44%;
+        min-width: 0;
+    }
+
+    .compare-stars {
+        gap: 10px;
+    }
+
+    .stellar-data-grid {
+        gap: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .spectral-star {
+        animation: none;
+    }
+
+    .stellar-card,
+    .spectral-button,
+    .compare-sphere {
+        transition: none;
+    }
+
+}

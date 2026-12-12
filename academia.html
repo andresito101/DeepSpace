@@ -1,0 +1,1028 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academia | DEEPSPACE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/academia.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DEEPSPACE">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sistema-solar.html">Sistema solar</a></li>
+                <li><a href="espacio-profundo.html">Espacio profundo</a></li>
+                <li><a href="archivo-estelar.html">Archivo estelar</a></li>
+                <li><a href="misiones.html">Misiones</a></li>
+                <li><a href="laboratorio.html">Laboratorio</a></li>
+                <li><a href="academia.html" class="active">Academia</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section class="academy-hero">
+
+            <div class="academy-hero-content">
+
+                <span class="academy-tag">
+                    <i data-lucide="graduation-cap"></i>
+                    DEEPSPACE ACADEMY
+                </span>
+
+                <h1>
+                    El próximo explorador
+                    <span>eres tú.</span>
+                </h1>
+
+                <p>
+                    Pon a prueba tus conocimientos, supera desafíos,
+                    desbloquea logros y conviértete en un maestro
+                    del universo.
+                </p>
+
+                <div class="academy-hero-actions">
+
+                    <a href="#perfil" class="academy-btn">
+                        Comenzar entrenamiento
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                    <a href="#juegos" class="academy-btn-outline">
+                        Explorar juegos
+                        <i data-lucide="gamepad-2"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ESTADÍSTICAS GENERALES -->
+
+        <section class="academy-stats">
+
+            <div>
+                <strong>06</strong>
+                <span>Juegos interactivos</span>
+            </div>
+
+            <div>
+                <strong>25</strong>
+                <span>Preguntas</span>
+            </div>
+
+            <div>
+                <strong>06</strong>
+                <span>Niveles</span>
+            </div>
+
+            <div>
+                <strong>12</strong>
+                <span>Logros desbloqueables</span>
+            </div>
+
+        </section>
+
+        <!-- PERFIL -->
+
+        <section class="academy-section" id="perfil">
+
+            <div class="academy-heading">
+
+                <span class="academy-tag">TU IDENTIDAD ESPACIAL</span>
+
+                <h2>Perfil del explorador</h2>
+
+                <p>
+                    Cada descubrimiento cuenta. Construye tu propia
+                    trayectoria dentro de la Academia.
+                </p>
+
+            </div>
+
+            <div class="profile-layout">
+
+                <article class="profile-card">
+
+                    <div class="profile-top">
+
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i data-lucide="user-round"></i>
+                        </div>
+
+                        <div class="profile-identity">
+
+                            <span class="profile-label">
+                                EXPLORADOR REGISTRADO
+                            </span>
+
+                            <h3 id="profileName">Explorador</h3>
+
+                            <p id="profileRank">Cadete espacial</p>
+
+                        </div>
+
+                        <button class="icon-button" id="editProfile"
+                            aria-label="Editar nombre">
+
+                            <i data-lucide="pencil"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="level-info">
+
+                        <span id="profileLevel">NIVEL 1</span>
+
+                        <strong id="profileXP">0 XP</strong>
+
+                    </div>
+
+                    <div class="xp-track">
+                        <div id="xpProgress"></div>
+                    </div>
+
+                    <p class="next-level" id="nextLevel">
+                        200 XP para el siguiente nivel
+                    </p>
+
+                    <div class="profile-stats">
+
+                        <div>
+                            <i data-lucide="target"></i>
+                            <strong id="profileCorrect">0</strong>
+                            <span>Aciertos</span>
+                        </div>
+
+                        <div>
+                            <i data-lucide="gamepad-2"></i>
+                            <strong id="profileGames">0</strong>
+                            <span>Juegos completados</span>
+                        </div>
+
+                        <div>
+                            <i data-lucide="clipboard-check"></i>
+                            <strong id="profileQuizzes">0</strong>
+                            <span>Exámenes</span>
+                        </div>
+
+                        <div>
+                            <i data-lucide="trophy"></i>
+                            <strong id="profileAchievements">0</strong>
+                            <span>Logros</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="daily-card">
+
+                    <div class="daily-icon">
+                        <i data-lucide="crosshair"></i>
+                    </div>
+
+                    <span class="academy-tag">MISIÓN DIARIA</span>
+
+                    <h3 id="dailyTitle">Entrenamiento cósmico</h3>
+
+                    <p id="dailyDescription">
+                        Completa un desafío para avanzar
+                        en tu entrenamiento.
+                    </p>
+
+                    <div class="daily-reward">
+                        <i data-lucide="zap"></i>
+                        <strong id="dailyReward">+100 XP</strong>
+                    </div>
+
+                    <div class="xp-track">
+                        <div id="dailyProgress"></div>
+                    </div>
+
+                    <p id="dailyStatus">Misión pendiente</p>
+
+                    <button class="academy-btn" id="dailyButton">
+                        Ir a la misión
+                    </button>
+
+                </article>
+
+            </div>
+
+            <div class="ranks-panel">
+
+                <div class="panel-heading">
+
+                    <i data-lucide="medal"></i>
+
+                    <h3>Ruta de entrenamiento</h3>
+
+                </div>
+
+                <div class="ranks-grid" id="ranksGrid"></div>
+
+            </div>
+
+        </section>
+
+        <!-- JUEGOS -->
+
+        <section class="academy-section" id="juegos">
+
+            <div class="academy-heading">
+
+                <span class="academy-tag">ENTRENAMIENTO INTERACTIVO</span>
+
+                <h2>Centro de juegos</h2>
+
+                <p>
+                    Aprende sobre el universo mientras superas
+                    diferentes desafíos.
+                </p>
+
+            </div>
+
+            <div class="games-grid">
+
+                <article class="game-card">
+
+                    <div class="game-cover">
+                        <img src="img/juego-orden.png" alt="Sistema solar">
+                        <span class="game-category">ASTRONOMÍA</span>
+                    </div>
+
+                    <div class="game-content">
+
+                        <i data-lucide="orbit" class="game-icon"></i>
+
+                        <h3>Ordena el sistema solar</h3>
+
+                        <p>
+                            Organiza los ocho planetas según
+                            su distancia respecto al Sol.
+                        </p>
+
+                        <div class="game-meta">
+                            <span>
+                                <i data-lucide="signal"></i>
+                                Fácil
+                            </span>
+
+                            <span>
+                                <i data-lucide="zap"></i>
+                                Hasta 150 XP
+                            </span>
+                        </div>
+
+                        <button class="academy-btn" data-game="order">
+                            Jugar ahora
+                            <i data-lucide="play"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="game-card">
+
+                    <div class="game-cover">
+                        <img src="img/juego-planetas.png" alt="Planetas">
+                        <span class="game-category">IDENTIFICACIÓN</span>
+                    </div>
+
+                    <div class="game-content">
+
+                        <i data-lucide="scan-eye" class="game-icon"></i>
+
+                        <h3>Identifica el planeta</h3>
+
+                        <p>
+                            Utiliza imágenes y pistas para
+                            reconocer los mundos del sistema solar.
+                        </p>
+
+                        <div class="game-meta">
+                            <span>
+                                <i data-lucide="signal"></i>
+                                Fácil
+                            </span>
+
+                            <span>
+                                <i data-lucide="zap"></i>
+                                Hasta 200 XP
+                            </span>
+                        </div>
+
+                        <button class="academy-btn" data-game="identify">
+                            Jugar ahora
+                            <i data-lucide="play"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="game-card">
+
+                    <div class="game-cover">
+                        <img src="img/juego-memoria.png" alt="Memoria cósmica">
+                        <span class="game-category">MEMORIA</span>
+                    </div>
+
+                    <div class="game-content">
+
+                        <i data-lucide="brain" class="game-icon"></i>
+
+                        <h3>Memoria cósmica</h3>
+
+                        <p>
+                            Encuentra las parejas de objetos
+                            astronómicos antes de completar el tablero.
+                        </p>
+
+                        <div class="game-meta">
+                            <span>
+                                <i data-lucide="signal"></i>
+                                Intermedio
+                            </span>
+
+                            <span>
+                                <i data-lucide="zap"></i>
+                                Hasta 200 XP
+                            </span>
+                        </div>
+
+                        <button class="academy-btn" data-game="memory">
+                            Jugar ahora
+                            <i data-lucide="play"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="game-card">
+
+                    <div class="game-cover">
+                        <img src="img/juego-verdadero.png" alt="Exploración espacial">
+                        <span class="game-category">CONOCIMIENTO</span>
+                    </div>
+
+                    <div class="game-content">
+
+                        <i data-lucide="circle-help" class="game-icon"></i>
+
+                        <h3>Verdadero o falso</h3>
+
+                        <p>
+                            Descubre qué afirmaciones sobre
+                            el universo son realmente ciertas.
+                        </p>
+
+                        <div class="game-meta">
+                            <span>
+                                <i data-lucide="signal"></i>
+                                Intermedio
+                            </span>
+
+                            <span>
+                                <i data-lucide="zap"></i>
+                                Hasta 250 XP
+                            </span>
+                        </div>
+
+                        <button class="academy-btn" data-game="truefalse">
+                            Jugar ahora
+                            <i data-lucide="play"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="game-card">
+
+                    <div class="game-cover">
+                        <img src="img/juego-piloto.png" alt="Nave espacial">
+                        <span class="game-category">DESTREZA</span>
+                    </div>
+
+                    <div class="game-content">
+
+                        <i data-lucide="rocket" class="game-icon"></i>
+
+                        <h3>Piloto espacial</h3>
+
+                        <p>
+                            Controla tu nave, esquiva asteroides
+                            y sobrevive al viaje espacial.
+                        </p>
+
+                        <div class="game-meta">
+                            <span>
+                                <i data-lucide="signal"></i>
+                                Difícil
+                            </span>
+
+                            <span>
+                                <i data-lucide="zap"></i>
+                                Hasta 300 XP
+                            </span>
+                        </div>
+
+                        <button class="academy-btn" data-game="pilot">
+                            Jugar ahora
+                            <i data-lucide="play"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="game-card">
+
+                    <div class="game-cover">
+                        <img src="img/juego-constelaciones.png" alt="Constelaciones">
+                        <span class="game-category">OBSERVACIÓN</span>
+                    </div>
+
+                    <div class="game-content">
+
+                        <i data-lucide="stars" class="game-icon"></i>
+
+                        <h3>Constelaciones</h3>
+
+                        <p>
+                            Conecta las estrellas y descubre
+                            las figuras del cielo nocturno.
+                        </p>
+
+                        <div class="game-meta">
+                            <span>
+                                <i data-lucide="signal"></i>
+                                Intermedio
+                            </span>
+
+                            <span>
+                                <i data-lucide="zap"></i>
+                                Hasta 200 XP
+                            </span>
+                        </div>
+
+                        <button class="academy-btn" data-game="constellations">
+                            Jugar ahora
+                            <i data-lucide="play"></i>
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- EXÁMENES -->
+
+        <section class="academy-section" id="examenes">
+
+            <div class="academy-heading">
+
+                <span class="academy-tag">EVALUACIÓN DE CONOCIMIENTOS</span>
+
+                <h2>Demuestra lo que sabes</h2>
+
+                <p>
+                    Selecciona una categoría y responde cinco
+                    preguntas sobre lo aprendido en DEEPSPACE.
+                </p>
+
+            </div>
+
+            <div class="quiz-grid" id="quizGrid">
+
+                <article class="quiz-card">
+
+                    <img src="img/sistema-solar.png" alt="Sistema solar">
+
+                    <div class="quiz-card-content">
+
+                        <i data-lucide="orbit"></i>
+
+                        <h3>Sistema solar</h3>
+
+                        <p>Planetas, satélites y nuestro vecindario cósmico.</p>
+
+                        <div class="quiz-meta">
+                            <span>5 preguntas</span>
+                            <span>250 XP</span>
+                        </div>
+
+                        <p class="quiz-record" data-record="solar">
+                            Sin intentos
+                        </p>
+
+                        <button class="academy-btn" data-quiz="solar">
+                            Iniciar examen
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="quiz-card">
+
+                    <img src="img/espacio-profundo.png" alt="Espacio profundo">
+
+                    <div class="quiz-card-content">
+
+                        <i data-lucide="sparkles"></i>
+
+                        <h3>Espacio profundo</h3>
+
+                        <p>Galaxias, nebulosas y agujeros negros.</p>
+
+                        <div class="quiz-meta">
+                            <span>5 preguntas</span>
+                            <span>250 XP</span>
+                        </div>
+
+                        <p class="quiz-record" data-record="deep">
+                            Sin intentos
+                        </p>
+
+                        <button class="academy-btn" data-quiz="deep">
+                            Iniciar examen
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="quiz-card">
+
+                    <img src="img/archivo-estelar.png" alt="Estrellas">
+
+                    <div class="quiz-card-content">
+
+                        <i data-lucide="star"></i>
+
+                        <h3>Archivo estelar</h3>
+
+                        <p>Clasificación, evolución y vida de las estrellas.</p>
+
+                        <div class="quiz-meta">
+                            <span>5 preguntas</span>
+                            <span>250 XP</span>
+                        </div>
+
+                        <p class="quiz-record" data-record="stellar">
+                            Sin intentos
+                        </p>
+
+                        <button class="academy-btn" data-quiz="stellar">
+                            Iniciar examen
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="quiz-card">
+
+                    <img src="img/misiones.png" alt="Misiones espaciales">
+
+                    <div class="quiz-card-content">
+
+                        <i data-lucide="rocket"></i>
+
+                        <h3>Misiones espaciales</h3>
+
+                        <p>Historia, astronautas y exploración espacial.</p>
+
+                        <div class="quiz-meta">
+                            <span>5 preguntas</span>
+                            <span>250 XP</span>
+                        </div>
+
+                        <p class="quiz-record" data-record="missions">
+                            Sin intentos
+                        </p>
+
+                        <button class="academy-btn" data-quiz="missions">
+                            Iniciar examen
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="quiz-card">
+
+                    <img src="img/laboratorio.png" alt="Laboratorio espacial">
+
+                    <div class="quiz-card-content">
+
+                        <i data-lucide="flask-conical"></i>
+
+                        <h3>Física y laboratorio</h3>
+
+                        <p>Gravedad, órbitas, relatividad y luz.</p>
+
+                        <div class="quiz-meta">
+                            <span>5 preguntas</span>
+                            <span>250 XP</span>
+                        </div>
+
+                        <p class="quiz-record" data-record="physics">
+                            Sin intentos
+                        </p>
+
+                        <button class="academy-btn" data-quiz="physics">
+                            Iniciar examen
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- LOGROS -->
+
+        <section class="academy-section" id="logros">
+
+            <div class="academy-heading">
+
+                <span class="academy-tag">SALA DE RECONOCIMIENTOS</span>
+
+                <h2>Tu colección de logros</h2>
+
+                <p>
+                    Desbloquea reconocimientos especiales
+                    a medida que avanzas en tu entrenamiento.
+                </p>
+
+            </div>
+
+            <div class="achievement-summary">
+
+                <div>
+
+                    <i data-lucide="trophy"></i>
+
+                    <strong id="achievementCount">0 / 12</strong>
+
+                    <span>Logros desbloqueados</span>
+
+                </div>
+
+                <div class="xp-track">
+                    <div id="achievementProgress"></div>
+                </div>
+
+            </div>
+
+            <div class="achievements-grid" id="achievementsGrid"></div>
+
+        </section>
+
+        <!-- ESTADÍSTICAS PERSONALES -->
+
+        <section class="academy-section" id="estadisticas">
+
+            <div class="academy-heading">
+
+                <span class="academy-tag">REGISTRO DE ACTIVIDAD</span>
+
+                <h2>Tu progreso académico</h2>
+
+                <p>
+                    Consulta tus resultados y descubre
+                    qué áreas del universo dominas mejor.
+                </p>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <article class="analytics-card">
+
+                    <h3>
+                        <i data-lucide="chart-no-axes-column"></i>
+                        Rendimiento por categoría
+                    </h3>
+
+                    <div id="categoryPerformance"></div>
+
+                </article>
+
+                <article class="analytics-card">
+
+                    <h3>
+                        <i data-lucide="history"></i>
+                        Actividad reciente
+                    </h3>
+
+                    <div id="activityList">
+
+                        <p class="empty-state">
+                            Todavía no has completado actividades.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="storage-note">
+
+                <i data-lucide="shield-check"></i>
+
+                <p>
+                    Tu progreso se guarda automáticamente en este
+                    navegador. No necesitas crear una cuenta ni
+                    proporcionar información personal.
+                </p>
+
+                <button id="resetProgress" class="reset-button">
+                    Reiniciar progreso
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- CIERRE -->
+
+        <section class="academy-ending">
+
+            <span class="academy-tag">
+                EL UNIVERSO TE ESPERA
+            </span>
+
+            <h2>La curiosidad no tiene límites.</h2>
+
+            <p>
+                Cada pregunta, cada descubrimiento y cada desafío
+                es un paso más hacia la comprensión del cosmos.
+            </p>
+
+            <a href="index.html" class="academy-btn">
+
+                <i data-lucide="home"></i>
+
+                Volver al inicio
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- VENTANA DE EDICIÓN DE PERFIL -->
+
+    <dialog id="profileModal" class="academy-modal small-modal">
+
+        <div class="modal-header">
+
+            <h2>Tu identidad espacial</h2>
+
+            <button class="icon-button" id="closeProfile"
+                aria-label="Cerrar">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="profileForm">
+
+            <label for="explorerName">
+                Nombre o apodo del explorador
+            </label>
+
+            <input type="text"
+                id="explorerName"
+                maxlength="25"
+                placeholder="Ejemplo: Explorador Nova"
+                required>
+
+            <button class="academy-btn" type="submit">
+                Guardar perfil
+            </button>
+
+        </form>
+
+    </dialog>
+
+    <!-- VENTANA DE EXÁMENES -->
+
+    <dialog id="quizModal" class="academy-modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span class="academy-tag">DEEPSPACE QUIZ</span>
+
+                <h2 id="quizTitle">Examen</h2>
+
+            </div>
+
+            <button class="icon-button" id="closeQuiz"
+                aria-label="Cerrar examen">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div id="quizBody">
+
+            <div class="quiz-top">
+
+                <span id="questionCounter">
+                    Pregunta 1 de 5
+                </span>
+
+                <strong id="quizXP">0 XP</strong>
+
+            </div>
+
+            <div class="xp-track">
+                <div id="quizProgress"></div>
+            </div>
+
+            <h3 id="questionText"></h3>
+
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <div id="quizFeedback" class="quiz-feedback" hidden></div>
+
+            <button id="nextQuestion" class="academy-btn" hidden>
+                Siguiente pregunta
+                <i data-lucide="arrow-right"></i>
+            </button>
+
+        </div>
+
+        <div id="quizResults" class="quiz-results" hidden>
+
+            <div class="result-icon">
+                <i data-lucide="trophy"></i>
+            </div>
+
+            <h2>Examen completado</h2>
+
+            <strong id="resultPercentage">100%</strong>
+
+            <p id="resultScore">5 de 5 respuestas correctas</p>
+
+            <div class="result-xp" id="resultXP">+250 XP</div>
+
+            <p id="resultMessage"></p>
+
+            <div class="result-actions">
+
+                <button class="academy-btn" id="retryQuiz">
+                    Repetir examen
+                </button>
+
+                <button class="academy-btn-outline" id="finishQuiz">
+                    Finalizar
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- VENTANA DE JUEGOS -->
+
+    <dialog id="gameModal" class="academy-modal game-modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span class="academy-tag">DEEPSPACE GAMES</span>
+
+                <h2 id="gameTitle">Desafío espacial</h2>
+
+            </div>
+
+            <button class="icon-button" id="closeGame"
+                aria-label="Cerrar juego">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="game-toolbar">
+
+            <span id="gameStatus">Preparado</span>
+
+            <strong id="gameScore">0 puntos</strong>
+
+        </div>
+
+        <div id="gameArea"></div>
+
+    </dialog>
+
+    <!-- NOTIFICACIONES -->
+
+    <div id="academyToast" class="academy-toast"
+        role="status" aria-live="polite">
+
+        <div class="toast-icon">
+            <i data-lucide="trophy"></i>
+        </div>
+
+        <div>
+            <strong id="toastTitle">Logro desbloqueado</strong>
+            <p id="toastMessage"></p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <a href="index.html" class="brand">
+
+                <img src="img/logo.png" alt="DEEPSPACE">
+
+                <span>DEEP<span class="accent">SPACE</span></span>
+
+            </a>
+
+            <p>
+                Explorando el universo a través de
+                la ciencia y la tecnología.
+            </p>
+
+            <p>Proyecto educativo DEEPSPACE.</p>
+
+        </div>
+
+    </footer>
+
+    <button id="backToTop" class="back-to-top"
+        aria-label="Volver arriba">
+
+        <i data-lucide="arrow-up"></i>
+
+    </button>
+
+    <script src="js/script.js"></script>
+    <script src="js/preguntas.js"></script>
+    <script src="js/academia.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Misiones espaciales | DeepSpace</title>
+
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/misiones.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menú">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sistema-solar.html">Sistema solar</a></li>
+                <li><a href="espacio-profundo.html">Espacio profundo</a></li>
+                <li><a href="archivo-estelar.html">Archivo estelar</a></li>
+                <li><a href="misiones.html" class="active">Misiones</a></li>
+                <li><a href="laboratorio.html">Laboratorio</a></li>
+                <li><a href="academia.html">Academia</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section class="mission-hero">
+
+            <div class="mission-hero-content">
+
+                <div class="mission-status">
+                    <span class="status-light"></span>
+                    ARCHIVO DE EXPLORACIÓN ESPACIAL
+                </div>
+
+                <span class="section-tag">
+                    04 / MISIONES ESPACIALES
+                </span>
+
+                <h1>Más allá de <span>nuestro mundo.</span></h1>
+
+                <p>
+                    Descubre las misiones, los astronautas y las
+                    tecnologías que han transformado nuestra
+                    comprensión del universo.
+                </p>
+
+                <div class="mission-actions">
+
+                    <a href="#historia" class="btn btn-primary">
+                        <i data-lucide="history"></i>
+                        Explorar historia
+                    </a>
+
+                    <a href="#lanzamiento" class="btn btn-secondary">
+                        <i data-lucide="rocket"></i>
+                        Iniciar simulación
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="mission-coordinate">
+                DEEPSPACE / MISSION CONTROL
+            </div>
+
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="mission-stats">
+
+            <article>
+                <i data-lucide="satellite"></i>
+                <strong>1957</strong>
+                <span>Primer satélite artificial</span>
+            </article>
+
+            <article>
+                <i data-lucide="user-round"></i>
+                <strong>1961</strong>
+                <span>Primer humano en el espacio</span>
+            </article>
+
+            <article>
+                <i data-lucide="moon"></i>
+                <strong>12</strong>
+                <span>Humanos que caminaron en la Luna</span>
+            </article>
+
+            <article>
+                <i data-lucide="globe"></i>
+                <strong>400 KM</strong>
+                <span>Altitud aproximada de la EEI</span>
+            </article>
+
+        </section>
+
+        <!-- HISTORIA -->
+
+        <section class="mission-section" id="historia">
+
+            <div class="section-heading">
+                <span class="section-tag">01 / CRONOLOGÍA</span>
+                <h2>La historia de <span>la exploración</span></h2>
+                <p>
+                    Recorre los acontecimientos que marcaron
+                    el comienzo de la era espacial.
+                </p>
+            </div>
+
+            <div class="history-navigation">
+
+                <button id="previousHistory" aria-label="Anterior">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+
+                <div id="historyYears" class="history-years"></div>
+
+                <button id="nextHistory" aria-label="Siguiente">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+            </div>
+
+            <div class="history-panel">
+
+                <div class="history-image">
+                    <img id="historyImage" alt="Misión histórica">
+                </div>
+
+                <div class="history-content">
+
+                    <span class="section-tag" id="historyAgency"></span>
+
+                    <strong id="historyYear" class="history-big-year"></strong>
+
+                    <h3 id="historyTitle"></h3>
+
+                    <p id="historyDescription"></p>
+
+                    <div class="history-detail">
+
+                        <i data-lucide="flag"></i>
+
+                        <div>
+                            <span>Importancia histórica</span>
+                            <strong id="historyAchievement"></strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+
+        <section class="mission-section" id="catalogo">
+
+            <div class="section-heading">
+                <span class="section-tag">02 / BASE DE DATOS</span>
+                <h2>Archivo de <span>misiones</span></h2>
+                <p>
+                    Consulta las principales misiones de la
+                    exploración espacial humana y robótica.
+                </p>
+            </div>
+
+            <div class="mission-toolbar">
+
+                <div class="mission-search">
+
+                    <i data-lucide="search"></i>
+
+                    <input type="search" id="missionSearch"
+                        placeholder="Buscar misión..."
+                        aria-label="Buscar misión">
+
+                </div>
+
+                <select id="missionFilter"
+                    aria-label="Filtrar misiones">
+
+                    <option value="todos">Todas las misiones</option>
+                    <option value="tripulada">Tripuladas</option>
+                    <option value="robotica">Robóticas</option>
+                    <option value="observatorio">Observatorios</option>
+                    <option value="estacion">Estaciones espaciales</option>
+
+                </select>
+
+            </div>
+
+            <p id="missionCount" class="mission-count"></p>
+
+            <div class="mission-grid" id="missionGrid"></div>
+
+        </section>
+
+        <!-- COMPARADOR DE COHETES -->
+
+        <section class="mission-section" id="cohetes">
+
+            <div class="section-heading">
+                <span class="section-tag">03 / INGENIERÍA AEROESPACIAL</span>
+                <h2>Gigantes de <span>la ingeniería</span></h2>
+                <p>
+                    Compara los vehículos que han permitido
+                    transportar personas y tecnología al espacio.
+                </p>
+            </div>
+
+            <div class="rocket-comparator">
+
+                <div class="rocket-selectors">
+
+                    <select id="rocketA"
+                        aria-label="Primer cohete"></select>
+
+                    <span>VS</span>
+
+                    <select id="rocketB"
+                        aria-label="Segundo cohete"></select>
+
+                </div>
+
+                <div class="rocket-display">
+
+                    <div class="rocket-scale">
+
+                        <span>120 m</span>
+                        <span>100 m</span>
+                        <span>80 m</span>
+                        <span>60 m</span>
+                        <span>40 m</span>
+                        <span>20 m</span>
+                        <span>0 m</span>
+
+                    </div>
+
+                    <div class="rocket-column">
+
+                        <strong id="rocketHeightA"></strong>
+
+                        <div id="rocketVisualA" class="rocket-visual"></div>
+
+                    </div>
+
+                    <div class="rocket-column">
+
+                        <strong id="rocketHeightB"></strong>
+
+                        <div id="rocketVisualB" class="rocket-visual"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="rocket-names">
+                    <h3 id="rocketNameA"></h3>
+                    <h3 id="rocketNameB"></h3>
+                </div>
+
+                <div id="rocketMetrics"></div>
+
+                <p class="mission-note">
+                    Siluetas esquemáticas. Las alturas son
+                    proporcionales; las masas y capacidades
+                    dependen de la configuración del vehículo.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SIMULADOR -->
+
+        <section class="launch-section" id="lanzamiento">
+
+            <div class="section-heading">
+                <span class="section-tag">04 / SIMULACIÓN</span>
+                <h2>Centro de <span>lanzamiento</span></h2>
+                <p>
+                    Experimenta las principales etapas
+                    de una misión hacia la órbita terrestre.
+                </p>
+            </div>
+
+            <div class="launch-layout">
+
+                <aside class="launch-controls">
+
+                    <span class="section-tag">MISSION CONTROL</span>
+
+                    <h3>Control de vuelo</h3>
+
+                    <div class="launch-indicator">
+
+                        <span class="status-light" id="launchLight"></span>
+                        <strong id="launchStatus">EN ESPERA</strong>
+
+                    </div>
+
+                    <div class="telemetry-item">
+                        <span>Tiempo simulado</span>
+                        <strong id="launchTime">T+00:00</strong>
+                    </div>
+
+                    <div class="telemetry-item">
+                        <span>Altitud</span>
+                        <strong id="launchAltitude">0 km</strong>
+                    </div>
+
+                    <div class="telemetry-item">
+                        <span>Velocidad</span>
+                        <strong id="launchVelocity">0 km/h</strong>
+                    </div>
+
+                    <div class="telemetry-item">
+                        <span>Combustible simulado</span>
+                        <strong id="launchFuel">100%</strong>
+
+                        <div class="fuel-track">
+                            <div id="fuelBar"></div>
+                        </div>
+                    </div>
+
+                    <button id="startLaunch" class="btn btn-primary">
+                        <i data-lucide="rocket"></i>
+                        Iniciar lanzamiento
+                    </button>
+
+                    <button id="resetLaunch" class="btn btn-secondary">
+                        <i data-lucide="rotate-ccw"></i>
+                        Reiniciar
+                    </button>
+
+                </aside>
+
+                <div class="launch-screen">
+
+                    <canvas id="launchCanvas"
+                        aria-label="Animación del lanzamiento espacial">
+                    </canvas>
+
+                    <div class="launch-hud">
+                        <span>DEEPSPACE / FLIGHT SIMULATION</span>
+                        <strong id="launchStage">PREPARACIÓN</strong>
+                    </div>
+
+                    <div id="launchCountdown" class="launch-countdown"></div>
+
+                </div>
+
+            </div>
+
+            <div id="launchPhases" class="launch-phases"></div>
+
+            <p class="mission-note">
+                Simulación educativa con tiempo acelerado.
+                La telemetría es ilustrativa y no representa
+                un modelo físico de vuelo real.
+            </p>
+
+        </section>
+
+        <!-- ASTRONAUTAS -->
+
+        <section class="mission-section" id="astronautas">
+
+            <div class="section-heading">
+                <span class="section-tag">05 / EXPLORADORES</span>
+                <h2>Los protagonistas <span>de la historia</span></h2>
+                <p>
+                    Conoce a algunas de las personas que
+                    hicieron posible la exploración espacial.
+                </p>
+            </div>
+
+            <div class="astronaut-grid" id="astronautGrid"></div>
+
+        </section>
+
+        <!-- MARTE -->
+
+        <section class="mission-section" id="marte">
+
+            <div class="section-heading">
+                <span class="section-tag">06 / DESTINO MARTE</span>
+                <h2>Explorando el <span>planeta rojo</span></h2>
+                <p>
+                    Descubre los vehículos robóticos que
+                    han estudiado la superficie marciana.
+                </p>
+            </div>
+
+            <div class="mars-navigation" id="marsNavigation"></div>
+
+            <div class="mars-panel">
+
+                <img id="marsImage" alt="Vehículo de exploración marciana">
+
+                <div class="mars-overlay">
+
+                    <span class="section-tag" id="marsYear"></span>
+
+                    <h3 id="marsName"></h3>
+
+                    <p id="marsDescription"></p>
+
+                    <div class="mars-data" id="marsData"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ESTACIÓN ESPACIAL -->
+
+        <section class="mission-section" id="estacion">
+
+            <div class="section-heading">
+                <span class="section-tag">07 / LABORATORIO ORBITAL</span>
+                <h2>Estación Espacial <span>Internacional</span></h2>
+                <p>
+                    Explora los principales sistemas que permiten
+                    vivir y trabajar en órbita.
+                </p>
+            </div>
+
+            <div class="iss-layout">
+
+                <div class="iss-image">
+
+                    <img src="img/iss.jpg"
+                        alt="Estación Espacial Internacional">
+
+                </div>
+
+                <div class="iss-controls">
+
+                    <div id="issButtons"></div>
+
+                    <div class="iss-information">
+
+                        <span class="section-tag">SISTEMA SELECCIONADO</span>
+
+                        <h3 id="issTitle"></h3>
+
+                        <p id="issDescription"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GALERÍA -->
+
+        <section class="mission-section" id="galeria">
+
+            <div class="section-heading">
+                <span class="section-tag">08 / ARCHIVO FOTOGRÁFICO</span>
+                <h2>Momentos que hicieron <span>historia</span></h2>
+                <p>
+                    Fotografías reales de la exploración espacial.
+                </p>
+            </div>
+
+            <div class="mission-gallery" id="missionGallery"></div>
+
+        </section>
+
+        <!-- CIERRE -->
+
+        <section class="mission-ending">
+
+            <span class="section-tag">SIGUIENTE DESTINO</span>
+
+            <h2>La ciencia está en tus manos.</h2>
+
+            <p>
+                Experimenta con la gravedad, las órbitas
+                y las leyes físicas del universo.
+            </p>
+
+            <a href="laboratorio.html" class="btn btn-primary">
+                Entrar al laboratorio
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL -->
+
+    <dialog id="missionModal" class="mission-modal">
+
+        <button id="closeMissionModal"
+            class="mission-modal-close" aria-label="Cerrar">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+        <img id="modalMissionImage" alt="">
+
+        <div class="mission-modal-content">
+
+            <span id="modalMissionTag" class="section-tag"></span>
+
+            <h2 id="modalMissionTitle"></h2>
+
+            <p id="modalMissionDescription"></p>
+
+            <div id="modalMissionData" class="mission-data-grid"></div>
+
+        </div>
+
+    </dialog>
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            <a href="index.html" class="brand">
+                <img src="img/logo.png" alt="DeepSpace">
+                <span>DEEP<span class="accent">SPACE</span></span>
+            </a>
+
+            <span>© 2026 DeepSpace · Proyecto educativo independiente.</span>
+
+        </div>
+
+    </footer>
+
+    <button id="backToTop" class="back-to-top"
+        aria-label="Volver arriba">
+
+        <i data-lucide="arrow-up"></i>
+
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/script.js"></script>
+    <script src="js/misiones.js"></script>
+
+</body>
+</html>
